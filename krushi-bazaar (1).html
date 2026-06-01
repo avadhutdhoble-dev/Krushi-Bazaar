@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>कृषी बाजार – Krushi Bazaar</title>
+  <link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Marathi&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green-dark:   #1e4d0f;
+      --green-main:   #2e7d1a;
+      --green-mid:    #4caf2b;
+      --green-light:  #d4edbe;
+      --green-pale:   #f0f9ea;
+      --amber-dark:   #7a4700;
+      --amber-main:   #c17f00;
+      --amber-light:  #fff3cd;
+      --earth:        #5c3317;
+      --earth-light:  #fdf2e9;
+      --text-main:    #1a2e0d;
+      --text-muted:   #6b7c5e;
+      --white:        #ffffff;
+      --border:       #c5ddb0;
+      --bg:           #f5fbee;
+      --radius:       12px;
+      --radius-sm:    8px;
+      --shadow:       0 4px 24px rgba(46,125,26,0.10);
+      --shadow-lg:    0 8px 40px rgba(46,125,26,0.16);
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--bg);
+      color: var(--text-main);
+      min-height: 100vh;
+    }
+
+    /* ─── SCREENS ─── */
+    .screen { display: none; min-height: 100vh; }
+    .screen.active { display: block; }
+
+    /* ─── LOGIN ─── */
+    .login-page {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #1e4d0f 0%, #2e7d1a 40%, #4a8f2e 70%, #c17f00 100%);
+      display: flex; align-items: center; justify-content: center;
+      padding: 2rem 1rem; position: relative; overflow: hidden;
+    }
+    .login-page::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse at 20% 20%, rgba(255,255,255,0.06) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 80%, rgba(193,127,0,0.15) 0%, transparent 50%);
+    }
+    .login-deco {
+      position: absolute; font-size: 100px; opacity: 0.08; pointer-events: none;
+      animation: float 6s ease-in-out infinite;
+    }
+    .login-deco.d1 { top: 5%; left: 3%; animation-delay: 0s; }
+    .login-deco.d2 { top: 10%; right: 5%; animation-delay: 1s; font-size: 70px; }
+    .login-deco.d3 { bottom: 8%; left: 6%; animation-delay: 2s; font-size: 80px; }
+    .login-deco.d4 { bottom: 5%; right: 3%; animation-delay: 3s; }
+    @keyframes float {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+
+    .login-card {
+      background: rgba(255,255,255,0.97);
+      border-radius: 24px;
+      padding: 2.5rem 2rem;
+      width: 100%; max-width: 420px;
+      box-shadow: 0 20px 80px rgba(0,0,0,0.25);
+      position: relative; z-index: 1;
+      animation: slideUp 0.5s ease;
+    }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .brand-center { text-align: center; margin-bottom: 2rem; }
+    .brand-icon {
+      width: 80px; height: 80px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--green-main), var(--green-mid));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 38px; margin: 0 auto 14px;
+      box-shadow: 0 6px 20px rgba(46,125,26,0.35);
+    }
+    .brand-name-mr {
+      font-family: 'Tiro Devanagari Marathi', serif;
+      font-size: 28px; color: var(--green-dark); line-height: 1.2;
+    }
+    .brand-name-en {
+      font-size: 12px; font-weight: 600; letter-spacing: 3px;
+      color: var(--amber-main); margin-top: 2px;
+    }
+    .brand-tagline {
+      font-size: 12px; color: var(--text-muted); margin-top: 6px;
+    }
+
+    /* role tabs */
+    .role-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 1.5rem; }
+    .role-tab {
+      padding: 12px 8px; border-radius: var(--radius-sm);
+      border: 2px solid var(--border); background: var(--green-pale);
+      cursor: pointer; text-align: center; transition: all 0.2s;
+    }
+    .role-tab .tab-emoji { font-size: 24px; display: block; margin-bottom: 4px; }
+    .role-tab .tab-mr { font-family: 'Tiro Devanagari Marathi', serif; font-size: 14px; color: var(--green-dark); display: block; }
+    .role-tab .tab-en { font-size: 11px; color: var(--text-muted); }
+    .role-tab.active {
+      border-color: var(--green-main); background: var(--green-light);
+      box-shadow: 0 0 0 3px rgba(46,125,26,0.12);
+    }
+
+    /* form fields */
+    .field { margin-bottom: 1rem; }
+    .field label {
+      display: block; font-size: 12px; font-weight: 600;
+      color: var(--text-muted); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px;
+    }
+    .field input, .field select, .field textarea {
+      width: 100%; padding: 11px 14px;
+      border: 1.5px solid var(--border); border-radius: var(--radius-sm);
+      font-family: 'Poppins', sans-serif; font-size: 14px;
+      background: var(--green-pale); color: var(--text-main);
+      outline: none; transition: border 0.2s, box-shadow 0.2s;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      border-color: var(--green-main);
+      box-shadow: 0 0 0 3px rgba(46,125,26,0.10);
+    }
+
+    .btn-primary {
+      width: 100%; padding: 13px;
+      background: linear-gradient(135deg, var(--green-main), var(--green-mid));
+      color: white; border: none; border-radius: var(--radius-sm);
+      font-family: 'Poppins', sans-serif; font-size: 15px; font-weight: 600;
+      cursor: pointer; transition: all 0.2s; letter-spacing: 0.3px;
+    }
+    .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(46,125,26,0.35); }
+    .btn-primary:active { transform: translateY(0); }
+
+    .login-switch { text-align: center; margin-top: 1rem; font-size: 13px; color: var(--text-muted); }
+    .login-switch a { color: var(--green-main); font-weight: 600; cursor: pointer; text-decoration: none; }
+
+    /* ─── REGISTER PAGE ─── */
+    .register-page {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #1e4d0f 0%, #2e7d1a 60%, #c17f00 100%);
+      display: flex; align-items: flex-start; justify-content: center;
+      padding: 2rem 1rem; position: relative;
+    }
+    .register-card {
+      background: white; border-radius: 24px;
+      padding: 2rem; width: 100%; max-width: 480px;
+      box-shadow: 0 20px 80px rgba(0,0,0,0.25);
+      animation: slideUp 0.5s ease;
+    }
+    .reg-header { display: flex; align-items: center; gap: 12px; margin-bottom: 1.5rem; }
+    .back-btn {
+      background: var(--green-pale); border: 1.5px solid var(--border);
+      border-radius: 8px; width: 36px; height: 36px;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; font-size: 18px; color: var(--green-dark);
+      flex-shrink: 0; transition: background 0.2s;
+    }
+    .back-btn:hover { background: var(--green-light); }
+    .reg-title { font-size: 18px; font-weight: 700; color: var(--green-dark); }
+    .reg-sub { font-size: 12px; color: var(--text-muted); }
+    .step-indicator { display: flex; gap: 6px; margin-bottom: 1.5rem; }
+    .step-dot {
+      height: 4px; flex: 1; border-radius: 4px;
+      background: var(--border); transition: background 0.3s;
+    }
+    .step-dot.done { background: var(--green-main); }
+    .form-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .form-grid2 .full { grid-column: 1/-1; }
+    .section-divider {
+      font-size: 11px; font-weight: 600; text-transform: uppercase;
+      letter-spacing: 1px; color: var(--text-muted);
+      border-bottom: 1.5px solid var(--border);
+      padding-bottom: 6px; margin: 1rem 0 0.8rem;
+    }
+
+    /* ─── APP SHELL ─── */
+    .app-shell { display: flex; flex-direction: column; min-height: 100vh; }
+
+    .topbar {
+      background: var(--green-dark);
+      padding: 0 1.5rem; height: 60px;
+      display: flex; align-items: center; justify-content: space-between;
+      position: sticky; top: 0; z-index: 50;
+    }
+    .topbar-left { display: flex; align-items: center; gap: 10px; }
+    .topbar-logo { font-size: 26px; }
+    .topbar-name {
+      font-family: 'Tiro Devanagari Marathi', serif;
+      font-size: 20px; color: white; line-height: 1;
+    }
+    .topbar-sub { font-size: 10px; color: #a0c878; letter-spacing: 2px; }
+    .topbar-right { display: flex; align-items: center; gap: 10px; }
+    .user-chip {
+      display: flex; align-items: center; gap: 8px;
+      background: rgba(255,255,255,0.12); border-radius: 20px;
+      padding: 5px 12px 5px 5px;
+    }
+    .user-av {
+      width: 28px; height: 28px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 12px; font-weight: 700;
+    }
+    .user-av.farmer { background: #a0c878; color: var(--green-dark); }
+    .user-av.merchant { background: #ffd580; color: var(--amber-dark); }
+    .user-nm { font-size: 12px; color: white; font-weight: 500; }
+    .logout-btn-top {
+      background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.2);
+      color: white; padding: 5px 10px; border-radius: 6px;
+      font-size: 11px; cursor: pointer; font-family: 'Poppins', sans-serif;
+    }
+
+    .bottom-nav {
+      display: flex; background: white;
+      border-top: 1.5px solid var(--border);
+      position: sticky; bottom: 0; z-index: 50;
+    }
+    .bnav-item {
+      flex: 1; padding: 10px 4px 8px;
+      text-align: center; cursor: pointer;
+      border-top: 3px solid transparent;
+      transition: all 0.2s; color: var(--text-muted);
+    }
+    .bnav-item .bnav-icon { font-size: 20px; display: block; margin-bottom: 2px; }
+    .bnav-item .bnav-label { font-size: 10px; font-weight: 500; }
+    .bnav-item.active { border-top-color: var(--green-main); color: var(--green-main); }
+
+    .page-content { flex: 1; padding: 1.5rem; max-width: 900px; width: 100%; margin: 0 auto; }
+
+    /* ─── TAB PAGES ─── */
+    .tab-page { display: none; }
+    .tab-page.active { display: block; }
+
+    /* ─── STATS ─── */
+    .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 1.5rem; }
+    .stat-card {
+      background: white; border-radius: var(--radius);
+      border: 1.5px solid var(--border); padding: 1rem;
+      text-align: center; box-shadow: var(--shadow);
+    }
+    .stat-emoji { font-size: 26px; margin-bottom: 6px; }
+    .stat-val { font-size: 24px; font-weight: 700; color: var(--green-main); }
+    .stat-lbl { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+
+    /* ─── SECTION ─── */
+    .section-hd {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 1rem;
+    }
+    .section-hd h2 { font-size: 15px; font-weight: 700; color: var(--green-dark); }
+    .btn-add {
+      background: var(--green-main); color: white; border: none;
+      padding: 7px 14px; border-radius: 8px; font-size: 12px; font-weight: 600;
+      cursor: pointer; font-family: 'Poppins', sans-serif;
+      display: flex; align-items: center; gap: 4px; transition: background 0.2s;
+    }
+    .btn-add:hover { background: var(--green-dark); }
+
+    /* ─── PRODUCT GRID ─── */
+    .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 14px; }
+    .prod-card {
+      background: white; border-radius: var(--radius);
+      border: 1.5px solid var(--border); padding: 14px;
+      cursor: pointer; transition: all 0.2s; box-shadow: var(--shadow);
+    }
+    .prod-card:hover { border-color: var(--green-mid); transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+    .prod-card .prod-emoji { font-size: 32px; margin-bottom: 8px; }
+    .prod-card .prod-name { font-size: 13px; font-weight: 600; color: var(--green-dark); }
+    .prod-card .prod-farmer { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+    .prod-card .prod-price { font-size: 15px; font-weight: 700; color: var(--amber-main); margin-top: 8px; }
+    .prod-card .prod-qty { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+    .prod-card .prod-loc { font-size: 11px; color: var(--text-muted); }
+    .buy-btn {
+      width: 100%; margin-top: 10px; padding: 7px;
+      background: var(--amber-light); border: 1.5px solid #f0c040;
+      color: var(--amber-dark); border-radius: 8px;
+      font-size: 12px; font-weight: 600; cursor: pointer;
+      font-family: 'Poppins', sans-serif; transition: background 0.2s;
+    }
+    .buy-btn:hover { background: #ffd580; }
+
+    /* ─── ADD PRODUCT FORM ─── */
+    .form-card {
+      background: white; border-radius: var(--radius);
+      border: 1.5px solid var(--border); padding: 1.5rem;
+      box-shadow: var(--shadow); max-width: 520px;
+    }
+    .form-card h2 { font-size: 16px; font-weight: 700; color: var(--green-dark); margin-bottom: 1.2rem; }
+    .form-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .form-2col .full { grid-column: 1/-1; }
+    .alert-success {
+      background: var(--green-light); border: 1.5px solid var(--green-mid);
+      color: var(--green-dark); padding: 10px 14px; border-radius: 8px;
+      font-size: 13px; font-weight: 500; margin-top: 12px; display: none;
+    }
+
+    /* ─── ORDERS ─── */
+    .orders-list { display: flex; flex-direction: column; gap: 12px; }
+    .order-card {
+      background: white; border-radius: var(--radius);
+      border: 1.5px solid var(--border); padding: 14px;
+      display: flex; align-items: center; justify-content: space-between;
+      box-shadow: var(--shadow);
+    }
+    .order-left { display: flex; align-items: center; gap: 12px; }
+    .order-icon { font-size: 28px; }
+    .order-name { font-size: 14px; font-weight: 600; color: var(--green-dark); }
+    .order-meta { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+    .order-right { text-align: right; }
+    .order-amt { font-size: 16px; font-weight: 700; color: var(--amber-main); }
+    .badge {
+      display: inline-block; padding: 3px 10px;
+      border-radius: 20px; font-size: 11px; font-weight: 600; margin-top: 4px;
+    }
+    .badge-pending { background: var(--amber-light); color: var(--amber-dark); }
+    .badge-done { background: var(--green-light); color: var(--green-dark); }
+
+    /* ─── SEARCH BAR ─── */
+    .search-bar {
+      width: 100%; padding: 11px 14px 11px 40px;
+      border: 1.5px solid var(--border); border-radius: 30px;
+      font-family: 'Poppins', sans-serif; font-size: 14px;
+      background: white; outline: none; margin-bottom: 1rem;
+      transition: border 0.2s; box-shadow: var(--shadow);
+    }
+    .search-bar:focus { border-color: var(--green-main); }
+    .search-wrap { position: relative; }
+    .search-icon { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); font-size: 16px; color: var(--text-muted); }
+
+    /* ─── MODAL ─── */
+    .modal-backdrop {
+      display: none; position: fixed; inset: 0;
+      background: rgba(0,0,0,0.5); z-index: 200;
+      align-items: center; justify-content: center;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: white; border-radius: 20px;
+      padding: 2rem; width: 340px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+      animation: popIn 0.25s ease;
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+    .modal-emoji-big { font-size: 48px; text-align: center; margin: 10px 0; }
+    .modal-prod-name { text-align: center; font-size: 16px; font-weight: 700; color: var(--green-dark); }
+    .modal-prod-meta { text-align: center; font-size: 12px; color: var(--text-muted); margin-bottom: 1rem; }
+    .modal-row { display: flex; justify-content: space-between; font-size: 13px; padding: 5px 0; border-bottom: 1px solid var(--border); }
+    .modal-row:last-of-type { border: none; }
+    .modal-total-row { display: flex; justify-content: space-between; font-size: 15px; font-weight: 700; color: var(--green-dark); margin-top: 10px; }
+    .modal-actions { display: flex; gap: 10px; margin-top: 1.2rem; }
+    .btn-cancel {
+      flex: 1; padding: 10px; border-radius: 8px;
+      background: #f0f0f0; border: none; color: var(--text-muted);
+      font-family: 'Poppins', sans-serif; font-size: 13px; cursor: pointer;
+    }
+    .btn-confirm {
+      flex: 2; padding: 10px; border-radius: 8px;
+      background: linear-gradient(135deg, var(--green-main), var(--green-mid));
+      border: none; color: white; font-family: 'Poppins', sans-serif;
+      font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.2s;
+    }
+    .btn-confirm:hover { box-shadow: 0 4px 14px rgba(46,125,26,0.4); }
+
+    /* ─── PROFILE ─── */
+    .profile-card {
+      background: white; border-radius: var(--radius);
+      border: 1.5px solid var(--border); padding: 1.5rem;
+      box-shadow: var(--shadow); max-width: 400px;
+    }
+    .profile-header { display: flex; align-items: center; gap: 14px; margin-bottom: 1.2rem; }
+    .profile-av {
+      width: 60px; height: 60px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px; font-weight: 700;
+    }
+    .profile-av.farmer { background: var(--green-light); color: var(--green-dark); }
+    .profile-av.merchant { background: var(--amber-light); color: var(--amber-dark); }
+    .profile-name { font-size: 18px; font-weight: 700; color: var(--green-dark); }
+    .profile-role { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+    .profile-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 13px; }
+    .profile-row span:first-child { color: var(--text-muted); }
+    .profile-row span:last-child { font-weight: 500; }
+
+    /* Responsive */
+    @media (max-width: 500px) {
+      .stats-grid { grid-template-columns: 1fr 1fr; }
+      .form-2col { grid-template-columns: 1fr; }
+      .form-2col .full { grid-column: 1; }
+      .form-grid2 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════════════
+     SCREEN 1: LOGIN
+══════════════════════════════ -->
+<div class="screen active" id="screen-login">
+  <div class="login-page">
+    <div class="login-deco d1">🌾</div>
+    <div class="login-deco d2">🍅</div>
+    <div class="login-deco d3">🌿</div>
+    <div class="login-deco d4">🧅</div>
+
+    <div class="login-card">
+      <div class="brand-center">
+        <div class="brand-icon">🌾</div>
+        <div class="brand-name-mr">कृषी बाजार</div>
+        <div class="brand-name-en">KRUSHI BAZAAR</div>
+        <div class="brand-tagline">शेतकरी ते व्यापारी — थेट संपर्क · Direct Farm to Market</div>
+      </div>
+
+      <div class="role-tabs">
+        <div class="role-tab active" id="tab-farmer" onclick="selectRole('farmer')">
+          <span class="tab-emoji">👨‍🌾</span>
+          <span class="tab-mr">शेतकरी</span>
+          <span class="tab-en">Farmer</span>
+        </div>
+        <div class="role-tab" id="tab-merchant" onclick="selectRole('merchant')">
+          <span class="tab-emoji">🏪</span>
+          <span class="tab-mr">व्यापारी</span>
+          <span class="tab-en">Merchant</span>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>📱 मोबाईल नंबर / Mobile</label>
+        <input type="tel" id="login-mobile" placeholder="9876543210" maxlength="10" />
+      </div>
+      <div class="field">
+        <label>🔒 पासवर्ड / Password</label>
+        <input type="password" id="login-pass" placeholder="••••••••" />
+      </div>
+
+      <button class="btn-primary" onclick="doLogin()">प्रवेश करा &nbsp;/ Login →</button>
+      <div class="login-switch">
+        खाते नाही? <a onclick="showRegister()">नोंदणी करा / Register</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════
+     SCREEN 2: REGISTER
+══════════════════════════════ -->
+<div class="screen" id="screen-register">
+  <div class="register-page">
+    <div class="register-card">
+      <div class="reg-header">
+        <div class="back-btn" onclick="showScreen('screen-login')">←</div>
+        <div>
+          <div class="reg-title">नोंदणी करा / Register</div>
+          <div class="reg-sub" id="reg-role-label">शेतकरी खाते · Farmer Account</div>
+        </div>
+      </div>
+
+      <div class="step-indicator">
+        <div class="step-dot done" id="sd1"></div>
+        <div class="step-dot done" id="sd2"></div>
+        <div class="step-dot done" id="sd3"></div>
+      </div>
+
+      <div class="role-tabs" style="margin-bottom:1rem;">
+        <div class="role-tab active" id="rtab-farmer" onclick="selectRegRole('farmer')">
+          <span class="tab-emoji">👨‍🌾</span>
+          <span class="tab-mr">शेतकरी</span>
+        </div>
+        <div class="role-tab" id="rtab-merchant" onclick="selectRegRole('merchant')">
+          <span class="tab-emoji">🏪</span>
+          <span class="tab-mr">व्यापारी</span>
+        </div>
+      </div>
+
+      <div class="section-divider">👤 वैयक्तिक माहिती / Personal Info</div>
+      <div class="form-grid2">
+        <div class="field">
+          <label>पूर्ण नाव / Full Name *</label>
+          <input type="text" id="r-name" placeholder="राजू पाटील" />
+        </div>
+        <div class="field">
+          <label>मोबाईल / Mobile *</label>
+          <input type="tel" id="r-mobile" placeholder="9876543210" maxlength="10" />
+        </div>
+        <div class="field">
+          <label>पासवर्ड / Password *</label>
+          <input type="password" id="r-pass" placeholder="किमान 6 अक्षरे" />
+        </div>
+        <div class="field">
+          <label>वय / Age</label>
+          <input type="number" id="r-age" placeholder="35" min="18" max="90" />
+        </div>
+      </div>
+
+      <div class="section-divider">📍 पत्ता / Address</div>
+      <div class="form-grid2">
+        <div class="field">
+          <label>गाव / Village *</label>
+          <input type="text" id="r-village" placeholder="नाशिक" />
+        </div>
+        <div class="field">
+          <label>जिल्हा / District *</label>
+          <select id="r-district">
+            <option value="">निवडा / Select District...</option>
+            <optgroup label="पुणे विभाग / Pune Division">
+              <option>पुणे / Pune</option>
+              <option>सोलापूर / Solapur</option>
+              <option>सातारा / Satara</option>
+              <option>सांगली / Sangli</option>
+              <option>कोल्हापूर / Kolhapur</option>
+            </optgroup>
+            <optgroup label="नाशिक विभाग / Nashik Division">
+              <option>नाशिक / Nashik</option>
+              <option>अहिल्यानगर / Ahilyanagar</option>
+              <option>धुळे / Dhule</option>
+              <option>जळगाव / Jalgaon</option>
+              <option>नंदुरबार / Nandurbar</option>
+            </optgroup>
+            <optgroup label="छत्रपती संभाजीनगर विभाग / Chh. Sambhajinagar Division">
+              <option>छत्रपती संभाजीनगर / Chhatrapati Sambhajinagar</option>
+              <option>जालना / Jalna</option>
+              <option>बीड / Beed</option>
+              <option>लातूर / Latur</option>
+              <option>धाराशीव / Dharashiv</option>
+              <option>नांदेड / Nanded</option>
+              <option>परभणी / Parbhani</option>
+              <option>हिंगोली / Hingoli</option>
+            </optgroup>
+            <optgroup label="अमरावती विभाग / Amravati Division">
+              <option>अमरावती / Amravati</option>
+              <option>अकोला / Akola</option>
+              <option>वाशीम / Washim</option>
+              <option>बुलढाणा / Buldhana</option>
+              <option>यवतमाळ / Yavatmal</option>
+            </optgroup>
+            <optgroup label="नागपूर विभाग / Nagpur Division">
+              <option>नागपूर / Nagpur</option>
+              <option>वर्धा / Wardha</option>
+              <option>भंडारा / Bhandara</option>
+              <option>गोंदिया / Gondia</option>
+              <option>चंद्रपूर / Chandrapur</option>
+              <option>गडचिरोली / Gadchiroli</option>
+            </optgroup>
+            <optgroup label="कोकण विभाग / Konkan Division">
+              <option>मुंबई शहर / Mumbai City</option>
+              <option>मुंबई उपनगर / Mumbai Suburban</option>
+              <option>ठाणे / Thane</option>
+              <option>पालघर / Palghar</option>
+              <option>रायगड / Raigad</option>
+              <option>रत्नागिरी / Ratnagiri</option>
+              <option>सिंधुदुर्ग / Sindhudurg</option>
+            </optgroup>
+          </select>
+        </div>
+      </div>
+
+      <!-- Farmer-only fields -->
+      <div id="farmer-extra-fields">
+        <div class="section-divider">🌾 शेती माहिती / Farm Details</div>
+        <div class="form-grid2">
+          <div class="field">
+            <label>शेतीचे क्षेत्र (एकर) / Farm Area</label>
+            <input type="number" id="r-area" placeholder="5" />
+          </div>
+          <div class="field">
+            <label>मुख्य पीक / Main Crop</label>
+            <select id="r-crop">
+              <option>भाजीपाला / Vegetable</option>
+              <option>फळे / Fruit</option>
+              <option>धान्य / Grain</option>
+              <option>कडधान्य / Pulse</option>
+              <option>मिश्र / Mixed</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Merchant-only fields -->
+      <div id="merchant-extra-fields" style="display:none;">
+        <div class="section-divider">🏪 व्यवसाय माहिती / Business Details</div>
+        <div class="form-grid2">
+          <div class="field">
+            <label>व्यवसायाचे नाव / Business Name</label>
+            <input type="text" id="r-biz" placeholder="ABC Traders" />
+          </div>
+          <div class="field">
+            <label>GSTIN (पर्यायी)</label>
+            <input type="text" id="r-gst" placeholder="22AAAAA0000A1Z5" />
+          </div>
+        </div>
+      </div>
+
+      <div class="section-divider">💳 बँक माहिती / Bank / UPI</div>
+      <div class="field">
+        <label>UPI ID</label>
+        <input type="text" id="r-upi" placeholder="yourname@upi" />
+      </div>
+
+      <button class="btn-primary" onclick="doRegister()" style="margin-top:0.5rem;">
+        नोंदणी करा / Create Account →
+      </button>
+      <div class="alert-success" id="reg-success">
+        ✅ नोंदणी यशस्वी! / Registration Successful! Redirecting...
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════
+     SCREEN 3: FARMER DASHBOARD
+══════════════════════════════ -->
+<div class="screen" id="screen-farmer">
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar-left">
+        <span class="topbar-logo">🌾</span>
+        <div>
+          <div class="topbar-name">कृषी बाजार</div>
+          <div class="topbar-sub">FARMER PORTAL</div>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="user-chip">
+          <div class="user-av farmer" id="farmer-av">रा</div>
+          <span class="user-nm" id="farmer-uname">राजू पाटील</span>
+        </div>
+        <button class="logout-btn-top" onclick="doLogout()">बाहेर ↩</button>
+      </div>
+    </header>
+
+    <div class="page-content">
+      <!-- HOME TAB -->
+      <div class="tab-page active" id="ftab-home">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-emoji">📦</div>
+            <div class="stat-val" id="f-stat-products">0</div>
+            <div class="stat-lbl">माझे माल / My Listings</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-emoji">📋</div>
+            <div class="stat-val" id="f-stat-orders">0</div>
+            <div class="stat-lbl">ऑर्डर्स / Orders</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-emoji">💰</div>
+            <div class="stat-val" id="f-stat-earn">₹0</div>
+            <div class="stat-lbl">कमाई / Earnings</div>
+          </div>
+        </div>
+        <div class="section-hd">
+          <h2>माझे उत्पादने / My Listings</h2>
+          <button class="btn-add" onclick="showFarmerTab('add')">+ जोडा / Add</button>
+        </div>
+        <div class="products-grid" id="f-products-grid">
+          <p style="color:var(--text-muted);font-size:13px;">अजून माल जोडला नाही. / No products listed yet.</p>
+        </div>
+      </div>
+
+      <!-- ADD PRODUCT TAB -->
+      <div class="tab-page" id="ftab-add">
+        <div class="form-card">
+          <h2>🌿 नवीन माल नोंदवा / Add New Produce</h2>
+          <div class="form-2col">
+            <div class="field">
+              <label>उत्पादनाचे नाव *</label>
+              <input type="text" id="p-name" placeholder="टोमॅटो / Tomato" />
+            </div>
+            <div class="field">
+              <label>प्रकार / Category *</label>
+              <select id="p-cat">
+                <option>भाजीपाला / Vegetable</option>
+                <option>फळे / Fruit</option>
+                <option>धान्य / Grain</option>
+                <option>कडधान्य / Pulse</option>
+                <option>मसाले / Spice</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>किंमत / Price (₹/kg) *</label>
+              <input type="number" id="p-price" placeholder="40" min="1" />
+            </div>
+            <div class="field">
+              <label>प्रमाण / Quantity (kg) *</label>
+              <input type="number" id="p-qty" placeholder="100" min="1" />
+            </div>
+            <div class="field full">
+              <label>गाव / Village *</label>
+              <input type="text" id="p-loc" placeholder="नाशिक, महाराष्ट्र" />
+            </div>
+            <div class="field full">
+              <label>वर्णन / Description</label>
+              <textarea id="p-desc" rows="2" placeholder="ताजे, सेंद्रिय, कीटकनाशकमुक्त..."></textarea>
+            </div>
+          </div>
+          <button class="btn-primary" onclick="addProduct()" style="margin-top:0.5rem;">
+            ✓ नोंदवा / Submit Listing
+          </button>
+          <div class="alert-success" id="add-success">
+            ✅ माल यशस्वीरित्या जोडला! / Product listed successfully!
+          </div>
+        </div>
+      </div>
+
+      <!-- ORDERS TAB -->
+      <div class="tab-page" id="ftab-orders">
+        <div class="section-hd"><h2>आलेल्या ऑर्डर्स / Incoming Orders</h2></div>
+        <div class="orders-list" id="f-orders-list">
+          <p style="color:var(--text-muted);font-size:13px;">अजून ऑर्डर आलेला नाही.</p>
+        </div>
+      </div>
+
+      <!-- PROFILE TAB -->
+      <div class="tab-page" id="ftab-profile">
+        <div class="profile-card">
+          <div class="profile-header">
+            <div class="profile-av farmer" id="profile-av-f">रा</div>
+            <div>
+              <div class="profile-name" id="profile-name-f">राजू पाटील</div>
+              <div class="profile-role">👨‍🌾 शेतकरी · Farmer</div>
+            </div>
+          </div>
+          <div class="profile-row"><span>📱 मोबाईल</span><span id="prof-mobile-f">–</span></div>
+          <div class="profile-row"><span>📍 गाव</span><span id="prof-village-f">–</span></div>
+          <div class="profile-row"><span>📍 जिल्हा</span><span id="prof-district-f">–</span></div>
+          <div class="profile-row"><span>🌾 मुख्य पीक</span><span id="prof-crop-f">–</span></div>
+          <div class="profile-row"><span>📐 शेत (एकर)</span><span id="prof-area-f">–</span></div>
+          <div class="profile-row"><span>💳 UPI ID</span><span id="prof-upi-f">–</span></div>
+        </div>
+      </div>
+    </div>
+
+    <nav class="bottom-nav">
+      <div class="bnav-item active" onclick="showFarmerTab('home')" id="fn-home">
+        <span class="bnav-icon">🏠</span>
+        <span class="bnav-label">मुख्य</span>
+      </div>
+      <div class="bnav-item" onclick="showFarmerTab('add')" id="fn-add">
+        <span class="bnav-icon">➕</span>
+        <span class="bnav-label">माल जोडा</span>
+      </div>
+      <div class="bnav-item" onclick="showFarmerTab('orders')" id="fn-orders">
+        <span class="bnav-icon">📋</span>
+        <span class="bnav-label">ऑर्डर्स</span>
+      </div>
+      <div class="bnav-item" onclick="showFarmerTab('profile')" id="fn-profile">
+        <span class="bnav-icon">👤</span>
+        <span class="bnav-label">प्रोफाईल</span>
+      </div>
+    </nav>
+  </div>
+</div>
+
+<!-- ══════════════════════════════
+     SCREEN 4: MERCHANT DASHBOARD
+══════════════════════════════ -->
+<div class="screen" id="screen-merchant">
+  <div class="app-shell">
+    <header class="topbar" style="background:#6b3a00;">
+      <div class="topbar-left">
+        <span class="topbar-logo">🏪</span>
+        <div>
+          <div class="topbar-name">कृषी बाजार</div>
+          <div class="topbar-sub" style="color:#ffd580;">MERCHANT PORTAL</div>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="user-chip">
+          <div class="user-av merchant" id="merchant-av">सु</div>
+          <span class="user-nm" id="merchant-uname">सुनील ट्रेडर्स</span>
+        </div>
+        <button class="logout-btn-top" onclick="doLogout()">बाहेर ↩</button>
+      </div>
+    </header>
+
+    <div class="page-content">
+      <!-- BROWSE TAB -->
+      <div class="tab-page active" id="mtab-browse">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-emoji">🌾</div>
+            <div class="stat-val" id="m-stat-avail">0</div>
+            <div class="stat-lbl">उपलब्ध माल</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-emoji">👨‍🌾</div>
+            <div class="stat-val" id="m-stat-farmers">0</div>
+            <div class="stat-lbl">शेतकरी</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-emoji">🛒</div>
+            <div class="stat-val" id="m-stat-orders">0</div>
+            <div class="stat-lbl">माझे ऑर्डर</div>
+          </div>
+        </div>
+        <div class="search-wrap">
+          <span class="search-icon">🔍</span>
+          <input class="search-bar" type="text" id="search-input" placeholder="उत्पादन शोधा / Search produce..." oninput="filterProducts()" />
+        </div>
+        <div class="section-hd">
+          <h2>ताजे उत्पादने / Fresh Produce</h2>
+        </div>
+        <div class="products-grid" id="m-products-grid">
+          <p style="color:var(--text-muted);font-size:13px;">अजून कोणतेही उत्पादने उपलब्ध नाहीत.</p>
+        </div>
+      </div>
+
+      <!-- MY ORDERS TAB -->
+      <div class="tab-page" id="mtab-orders">
+        <div class="section-hd"><h2>माझे ऑर्डर / My Orders</h2></div>
+        <div class="orders-list" id="m-orders-list">
+          <p style="color:var(--text-muted);font-size:13px;">अजून ऑर्डर दिला नाही.</p>
+        </div>
+      </div>
+
+      <!-- PROFILE TAB -->
+      <div class="tab-page" id="mtab-profile">
+        <div class="profile-card">
+          <div class="profile-header">
+            <div class="profile-av merchant" id="profile-av-m">सु</div>
+            <div>
+              <div class="profile-name" id="profile-name-m">सुनील ट्रेडर्स</div>
+              <div class="profile-role">🏪 व्यापारी · Merchant</div>
+            </div>
+          </div>
+          <div class="profile-row"><span>📱 मोबाईल</span><span id="prof-mobile-m">–</span></div>
+          <div class="profile-row"><span>📍 गाव</span><span id="prof-village-m">–</span></div>
+          <div class="profile-row"><span>📍 जिल्हा</span><span id="prof-district-m">–</span></div>
+          <div class="profile-row"><span>🏪 व्यवसाय</span><span id="prof-biz-m">–</span></div>
+          <div class="profile-row"><span>📄 GSTIN</span><span id="prof-gst-m">–</span></div>
+          <div class="profile-row"><span>💳 UPI ID</span><span id="prof-upi-m">–</span></div>
+        </div>
+      </div>
+    </div>
+
+    <nav class="bottom-nav" style="border-top-color:#f0c040;">
+      <div class="bnav-item active" onclick="showMerchantTab('browse')" id="mn-browse">
+        <span class="bnav-icon">🛒</span>
+        <span class="bnav-label">बाजार</span>
+      </div>
+      <div class="bnav-item" onclick="showMerchantTab('orders')" id="mn-orders">
+        <span class="bnav-icon">📋</span>
+        <span class="bnav-label">ऑर्डर</span>
+      </div>
+      <div class="bnav-item" onclick="showMerchantTab('profile')" id="mn-profile">
+        <span class="bnav-icon">👤</span>
+        <span class="bnav-label">प्रोफाईल</span>
+      </div>
+    </nav>
+  </div>
+</div>
+
+<!-- ══════════════════════════════
+     BUY MODAL
+══════════════════════════════ -->
+<div class="modal-backdrop" id="buy-modal">
+  <div class="modal-box">
+    <div style="font-size:16px;font-weight:700;color:var(--green-dark);margin-bottom:8px;">ऑर्डर द्या / Place Order</div>
+    <div class="modal-emoji-big" id="m-emoji">🍅</div>
+    <div class="modal-prod-name" id="m-pname">टोमॅटो</div>
+    <div class="modal-prod-meta" id="m-pmeta">👨‍🌾 राजू पाटील · 📍 नाशिक</div>
+    <div class="modal-row"><span>किंमत / Price</span><span id="m-price" style="font-weight:600;color:var(--amber-main);">₹0/kg</span></div>
+    <div class="modal-row"><span>उपलब्ध / Available</span><span id="m-avail">0 kg</span></div>
+    <div class="field" style="margin-top:12px;margin-bottom:4px;">
+      <label>प्रमाण / Quantity (kg)</label>
+      <input type="number" id="m-qty" placeholder="50" min="1" oninput="updateTotal()" />
+    </div>
+    <div class="modal-total-row">
+      <span>एकूण / Total</span>
+      <span id="m-total">₹0</span>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeModal()">रद्द करा</button>
+      <button class="btn-confirm" onclick="confirmOrder()">✓ ऑर्डर द्या</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ── STATE ──
+  let currentRole = 'farmer';
+  let currentRegRole = 'farmer';
+  let loggedUser = null;
+
+  // stored users & products in localStorage
+  function getUsers()    { return JSON.parse(localStorage.getItem('kb_users') || '[]'); }
+  function saveUsers(u)  { localStorage.setItem('kb_users', JSON.stringify(u)); }
+  function getProducts() { return JSON.parse(localStorage.getItem('kb_products') || '[]'); }
+  function saveProducts(p){ localStorage.setItem('kb_products', JSON.stringify(p)); }
+  function getOrders()   { return JSON.parse(localStorage.getItem('kb_orders') || '[]'); }
+  function saveOrders(o) { localStorage.setItem('kb_orders', JSON.stringify(o)); }
+
+  // seed demo data if empty
+  (function seed() {
+    if(getProducts().length === 0) {
+      saveProducts([
+        {id:1,name:'टोमॅटो / Tomato',cat:'भाजीपाला / Vegetable',price:35,qty:200,loc:'नाशिक',farmer:'राजू पाटील',farmerMobile:'9000000001',desc:'ताजे, सेंद्रिय'},
+        {id:2,name:'कांदा / Onion',cat:'भाजीपाला / Vegetable',price:25,qty:500,loc:'पुणे',farmer:'सीता देशमुख',farmerMobile:'9000000002',desc:'लाल कांदा'},
+        {id:3,name:'आंबा / Mango',cat:'फळे / Fruit',price:80,qty:150,loc:'रत्नागिरी',farmer:'विठ्ठल जाधव',farmerMobile:'9000000003',desc:'हापूस आंबा'},
+        {id:4,name:'बटाटा / Potato',cat:'भाजीपाला / Vegetable',price:20,qty:300,loc:'सातारा',farmer:'राजू पाटील',farmerMobile:'9000000001',desc:'मोठे बटाटे'},
+        {id:5,name:'मिरची / Chilli',cat:'मसाले / Spice',price:60,qty:80,loc:'नागपूर',farmer:'सीता देशमुख',farmerMobile:'9000000002',desc:'तिखट'},
+        {id:6,name:'द्राक्ष / Grapes',cat:'फळे / Fruit',price:70,qty:120,loc:'नाशिक',farmer:'विठ्ठल जाधव',farmerMobile:'9000000003',desc:'काळी द्राक्षे'},
+      ]);
+    }
+    if(getOrders().length === 0) {
+      saveOrders([
+        {id:'KB001',productName:'टोमॅटो / Tomato',productId:1,merchantName:'सुनील ट्रेडर्स',merchantMobile:'8000000001',farmerMobile:'9000000001',qty:50,total:1750,status:'pending',date:'2026-05-20'},
+        {id:'KB002',productName:'आंबा / Mango',productId:3,merchantName:'पुणे मार्केट',merchantMobile:'8000000002',farmerMobile:'9000000003',qty:30,total:2400,status:'done',date:'2026-05-18'},
+      ]);
+    }
+  })();
+
+  // ── EMOJIS ──
+  const emojiMap = {'टोमॅटो':'🍅','कांदा':'🧅','बटाटा':'🥔','आंबा':'🥭','ज्वारी':'🌾','हरभरा':'🫘','मिरची':'🌶️','संत्रा':'🍊','द्राक्ष':'🍇','कोथिंबीर':'🌿','गहू':'🌾','तांदूळ':'🍚','सोयाबीन':'🟤'};
+  function getEmoji(name) {
+    for (let k in emojiMap) if (name.includes(k)) return emojiMap[k];
+    return '🌿';
+  }
+
+  // ── NAVIGATION ──
+  function showScreen(id) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+  }
+  function showRegister() {
+    selectRegRole(currentRole);
+    showScreen('screen-register');
+  }
+
+  // ── ROLE SELECTION (login) ──
+  function selectRole(r) {
+    currentRole = r;
+    document.querySelectorAll('#screen-login .role-tab').forEach(t => t.classList.remove('active'));
+    document.getElementById('tab-' + r).classList.add('active');
+  }
+
+  // ── ROLE SELECTION (register) ──
+  function selectRegRole(r) {
+    currentRegRole = r;
+    document.querySelectorAll('#screen-register .role-tab').forEach(t => t.classList.remove('active'));
+    document.getElementById('rtab-' + r).classList.add('active');
+    document.getElementById('reg-role-label').textContent =
+      r === 'farmer' ? 'शेतकरी खाते · Farmer Account' : 'व्यापारी खाते · Merchant Account';
+    document.getElementById('farmer-extra-fields').style.display = r === 'farmer' ? '' : 'none';
+    document.getElementById('merchant-extra-fields').style.display = r === 'merchant' ? '' : 'none';
+  }
+
+  // ── LOGIN ──
+  function doLogin() {
+    const mobile = document.getElementById('login-mobile').value.trim();
+    const pass   = document.getElementById('login-pass').value;
+    if (!mobile || !pass) { alert('कृपया मोबाईल आणि पासवर्ड भरा.'); return; }
+    const users = getUsers();
+    const user  = users.find(u => u.mobile === mobile && u.password === pass && u.role === currentRole);
+    if (!user) { alert('चुकीचा मोबाईल किंवा पासवर्ड!\nInvalid mobile or password!'); return; }
+    loggedUser = user;
+    loadDashboard();
+  }
+
+  // ── REGISTER ──
+  function doRegister() {
+    const name   = document.getElementById('r-name').value.trim();
+    const mobile = document.getElementById('r-mobile').value.trim();
+    const pass   = document.getElementById('r-pass').value;
+    const village= document.getElementById('r-village').value.trim();
+    const district= document.getElementById('r-district').value;
+    if (!name || !mobile || !pass || !village || !district) {
+      alert('कृपया सर्व आवश्यक माहिती भरा. / Please fill all required fields.');
+      return;
+    }
+    if (mobile.length !== 10) { alert('मोबाईल नंबर 10 अंकी असावा.'); return; }
+    if (pass.length < 6) { alert('पासवर्ड किमान 6 अक्षरांचा असावा.'); return; }
+    const users = getUsers();
+    if (users.find(u => u.mobile === mobile && u.role === currentRegRole)) {
+      alert('हा मोबाईल नंबर आधीच नोंदवला आहे. / This mobile is already registered.');
+      return;
+    }
+    const newUser = {
+      role: currentRegRole, name, mobile, password: pass,
+      village, district,
+      age: document.getElementById('r-age').value,
+      upi: document.getElementById('r-upi').value,
+      crop: currentRegRole === 'farmer' ? document.getElementById('r-crop').value : '',
+      area: currentRegRole === 'farmer' ? document.getElementById('r-area').value : '',
+      biz:  currentRegRole === 'merchant' ? document.getElementById('r-biz').value : '',
+      gst:  currentRegRole === 'merchant' ? document.getElementById('r-gst').value : '',
+    };
+    users.push(newUser);
+    saveUsers(users);
+    document.getElementById('reg-success').style.display = 'block';
+    setTimeout(() => {
+      document.getElementById('reg-success').style.display = 'none';
+      loggedUser = newUser;
+      loadDashboard();
+    }, 1500);
+  }
+
+  // ── LOAD DASHBOARD ──
+  function loadDashboard() {
+    if (loggedUser.role === 'farmer') {
+      // update topbar
+      const init = loggedUser.name.slice(0,2);
+      document.getElementById('farmer-av').textContent = init;
+      document.getElementById('farmer-uname').textContent = loggedUser.name;
+      // update profile
+      document.getElementById('profile-av-f').textContent = init;
+      document.getElementById('profile-name-f').textContent = loggedUser.name;
+      document.getElementById('prof-mobile-f').textContent  = loggedUser.mobile;
+      document.getElementById('prof-village-f').textContent = loggedUser.village || '–';
+      document.getElementById('prof-district-f').textContent= loggedUser.district || '–';
+      document.getElementById('prof-crop-f').textContent    = loggedUser.crop || '–';
+      document.getElementById('prof-area-f').textContent    = loggedUser.area ? loggedUser.area + ' एकर' : '–';
+      document.getElementById('prof-upi-f').textContent     = loggedUser.upi || '–';
+      renderFarmerProducts();
+      renderFarmerOrders();
+      showFarmerTab('home');
+      showScreen('screen-farmer');
+    } else {
+      const init = loggedUser.name.slice(0,2);
+      document.getElementById('merchant-av').textContent = init;
+      document.getElementById('merchant-uname').textContent = loggedUser.name;
+      document.getElementById('profile-av-m').textContent = init;
+      document.getElementById('profile-name-m').textContent = loggedUser.name;
+      document.getElementById('prof-mobile-m').textContent  = loggedUser.mobile;
+      document.getElementById('prof-village-m').textContent = loggedUser.village || '–';
+      document.getElementById('prof-district-m').textContent= loggedUser.district || '–';
+      document.getElementById('prof-biz-m').textContent     = loggedUser.biz || '–';
+      document.getElementById('prof-gst-m').textContent     = loggedUser.gst || '–';
+      document.getElementById('prof-upi-m').textContent     = loggedUser.upi || '–';
+      renderMerchantProducts();
+      renderMerchantOrders();
+      showMerchantTab('browse');
+      showScreen('screen-merchant');
+    }
+  }
+
+  // ── LOGOUT ──
+  function doLogout() {
+    loggedUser = null;
+    showScreen('screen-login');
+  }
+
+  // ── FARMER TABS ──
+  function showFarmerTab(tab) {
+    ['home','add','orders','profile'].forEach(t => {
+      document.getElementById('ftab-'+t).classList.toggle('active', t===tab);
+      const n = document.getElementById('fn-'+t);
+      if(n) n.classList.toggle('active', t===tab);
+    });
+  }
+
+  // ── MERCHANT TABS ──
+  function showMerchantTab(tab) {
+    ['browse','orders','profile'].forEach(t => {
+      document.getElementById('mtab-'+t).classList.toggle('active', t===tab);
+      const n = document.getElementById('mn-'+t);
+      if(n) n.classList.toggle('active', t===tab);
+    });
+  }
+
+  // ── RENDER FARMER PRODUCTS ──
+  function renderFarmerProducts() {
+    const all = getProducts().filter(p => p.farmerMobile === loggedUser.mobile);
+    const orders = getOrders().filter(o => o.farmerMobile === loggedUser.mobile);
+    const earnings = orders.filter(o=>o.status==='done').reduce((s,o)=>s+o.total,0);
+    document.getElementById('f-stat-products').textContent = all.length;
+    document.getElementById('f-stat-orders').textContent = orders.length;
+    document.getElementById('f-stat-earn').textContent = '₹' + (earnings >= 1000 ? (earnings/1000).toFixed(1)+'k' : earnings);
+    const grid = document.getElementById('f-products-grid');
+    if (all.length === 0) {
+      grid.innerHTML = '<p style="color:var(--text-muted);font-size:13px;">अजून माल जोडला नाही.</p>'; return;
+    }
+    grid.innerHTML = all.map(p => `
+      <div class="prod-card">
+        <div class="prod-emoji">${getEmoji(p.name)}</div>
+        <div class="prod-name">${p.name}</div>
+        <div class="prod-price">₹${p.price}/kg</div>
+        <div class="prod-qty">${p.qty} kg उपलब्ध</div>
+        <div class="prod-loc">📍 ${p.loc}</div>
+        <div class="prod-qty" style="margin-top:4px;color:var(--text-muted);">${p.desc}</div>
+      </div>
+    `).join('');
+  }
+
+  // ── RENDER FARMER ORDERS ──
+  function renderFarmerOrders() {
+    const orders = getOrders().filter(o => o.farmerMobile === loggedUser.mobile);
+    const list = document.getElementById('f-orders-list');
+    if (orders.length === 0) {
+      list.innerHTML = '<p style="color:var(--text-muted);font-size:13px;">अजून ऑर्डर आलेला नाही.</p>'; return;
+    }
+    list.innerHTML = orders.map(o => `
+      <div class="order-card">
+        <div class="order-left">
+          <div class="order-icon">${getEmoji(o.productName)}</div>
+          <div>
+            <div class="order-name">${o.productName}</div>
+            <div class="order-meta">🏪 ${o.merchantName} · ${o.qty} kg · #${o.id} · ${o.date}</div>
+          </div>
+        </div>
+        <div class="order-right">
+          <div class="order-amt">₹${o.total.toLocaleString()}</div>
+          <span class="badge ${o.status==='done'?'badge-done':'badge-pending'}">${o.status==='done'?'✓ पूर्ण':'⏳ प्रलंबित'}</span>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  // ── ADD PRODUCT ──
+  function addProduct() {
+    const name  = document.getElementById('p-name').value.trim();
+    const price = +document.getElementById('p-price').value;
+    const qty   = +document.getElementById('p-qty').value;
+    const loc   = document.getElementById('p-loc').value.trim();
+    const cat   = document.getElementById('p-cat').value;
+    const desc  = document.getElementById('p-desc').value.trim();
+    if (!name || !price || !qty || !loc) { alert('कृपया सर्व आवश्यक माहिती भरा.'); return; }
+    const products = getProducts();
+    const newP = {
+      id: Date.now(), name, cat, price, qty, loc, desc,
+      farmer: loggedUser.name, farmerMobile: loggedUser.mobile
+    };
+    products.push(newP);
+    saveProducts(products);
+    ['p-name','p-price','p-qty','p-loc','p-desc'].forEach(id => document.getElementById(id).value = '');
+    const s = document.getElementById('add-success');
+    s.style.display = 'block';
+    setTimeout(() => { s.style.display = 'none'; }, 3000);
+    renderFarmerProducts();
+  }
+
+  // ── RENDER MERCHANT PRODUCTS ──
+  function renderMerchantProducts(filter='') {
+    const all = getProducts();
+    const unique = [...new Set(all.map(p=>p.farmerMobile))].length;
+    document.getElementById('m-stat-avail').textContent = all.length;
+    document.getElementById('m-stat-farmers').textContent = unique;
+    document.getElementById('m-stat-orders').textContent = getOrders().filter(o=>o.merchantMobile===loggedUser.mobile).length;
+    const f = filter.toLowerCase();
+    const filtered = all.filter(p => !f || p.name.toLowerCase().includes(f) || p.cat.toLowerCase().includes(f) || p.loc.toLowerCase().includes(f));
+    const grid = document.getElementById('m-products-grid');
+    if (filtered.length === 0) {
+      grid.innerHTML = '<p style="color:var(--text-muted);font-size:13px;">कोणतेही उत्पादन आढळले नाही.</p>'; return;
+    }
+    grid.innerHTML = filtered.map(p => `
+      <div class="prod-card">
+        <div class="prod-emoji">${getEmoji(p.name)}</div>
+        <div class="prod-name">${p.name}</div>
+        <div class="prod-farmer">👨‍🌾 ${p.farmer}</div>
+        <div class="prod-price">₹${p.price}/kg</div>
+        <div class="prod-qty">${p.qty} kg उपलब्ध · 📍 ${p.loc}</div>
+        <div class="prod-qty" style="margin-top:2px;">${p.desc}</div>
+        <button class="buy-btn" onclick="openModal(${p.id})">🛒 खरेदी करा / Buy</button>
+      </div>
+    `).join('');
+  }
+
+  function filterProducts() {
+    renderMerchantProducts(document.getElementById('search-input').value);
+  }
+
+  // ── RENDER MERCHANT ORDERS ──
+  function renderMerchantOrders() {
+    const orders = getOrders().filter(o => o.merchantMobile === loggedUser.mobile);
+    const list = document.getElementById('m-orders-list');
+    if (orders.length === 0) {
+      list.innerHTML = '<p style="color:var(--text-muted);font-size:13px;">अजून ऑर्डर दिला नाही.</p>'; return;
+    }
+    list.innerHTML = orders.map(o => `
+      <div class="order-card">
+        <div class="order-left">
+          <div class="order-icon">${getEmoji(o.productName)}</div>
+          <div>
+            <div class="order-name">${o.productName}</div>
+            <div class="order-meta">👨‍🌾 ${o.farmerMobile} · ${o.qty} kg · #${o.id} · ${o.date}</div>
+          </div>
+        </div>
+        <div class="order-right">
+          <div class="order-amt">₹${o.total.toLocaleString()}</div>
+          <span class="badge ${o.status==='done'?'badge-done':'badge-pending'}">${o.status==='done'?'✓ पूर्ण':'⏳ प्रलंबित'}</span>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  // ── BUY MODAL ──
+  let selectedProductId = null;
+  function openModal(id) {
+    const p = getProducts().find(pr => pr.id === id);
+    if (!p) return;
+    selectedProductId = id;
+    document.getElementById('m-emoji').textContent = getEmoji(p.name);
+    document.getElementById('m-pname').textContent = p.name;
+    document.getElementById('m-pmeta').textContent = '👨‍🌾 ' + p.farmer + ' · 📍 ' + p.loc;
+    document.getElementById('m-price').textContent = '₹' + p.price + '/kg';
+    document.getElementById('m-avail').textContent = p.qty + ' kg';
+    document.getElementById('m-qty').value = '';
+    document.getElementById('m-total').textContent = '₹0';
+    document.getElementById('buy-modal').classList.add('open');
+  }
+  function closeModal() { document.getElementById('buy-modal').classList.remove('open'); }
+  function updateTotal() {
+    const p = getProducts().find(pr => pr.id === selectedProductId);
+    const qty = +document.getElementById('m-qty').value;
+    document.getElementById('m-total').textContent = '₹' + ((p ? p.price : 0) * (qty||0)).toLocaleString();
+  }
+  function confirmOrder() {
+    const p = getProducts().find(pr => pr.id === selectedProductId);
+    const qty = +document.getElementById('m-qty').value;
+    if (!qty || qty <= 0) { alert('प्रमाण टाका / Enter quantity'); return; }
+    if (qty > p.qty) { alert('उपलब्ध प्रमाण: ' + p.qty + ' kg'); return; }
+    const orders = getOrders();
+    const newId = 'KB' + String(orders.length + 1).padStart(3, '0');
+    orders.push({
+      id: newId, productId: p.id, productName: p.name,
+      farmerMobile: p.farmerMobile, merchantName: loggedUser.name,
+      merchantMobile: loggedUser.mobile, qty, total: qty * p.price,
+      status: 'pending', date: new Date().toISOString().slice(0,10)
+    });
+    saveOrders(orders);
+    // reduce stock
+    const products = getProducts();
+    const idx = products.findIndex(pr => pr.id === selectedProductId);
+    products[idx].qty -= qty;
+    saveProducts(products);
+    closeModal();
+    renderMerchantProducts();
+    renderMerchantOrders();
+    alert('✅ ऑर्डर यशस्वीरित्या दिली!\nOrder placed! #' + newId + '\n' + qty + ' kg — ₹' + (qty * p.price).toLocaleString());
+  }
+</script>
+</body>
+</html>
